@@ -1,0 +1,89 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  .product-list {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+  }
+
+  .product-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .product-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-right: 1rem;
+  }
+
+  .product-price {
+    color: #666;
+    margin-right: auto;
+  }
+
+  .actions {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .btn {
+    padding: 0.4rem 0.8rem;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    background-color: #5a9;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-cart {
+    background-color: #4a90e2;
+  }
+
+  .btn-watchlist {
+    background-color: #e94e77;
+  }
+
+  .btn:hover {
+    opacity: 0.9;
+  }
+</style>
+
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+<div class="product-list">
+  {% for product in products %}
+    <div class="product-item">
+      <span class="product-name">{{ product.name }}</span>
+      <span class="product-price">– {{ product.price }} €</span>
+      <div class="actions">
+        <a href="" class="btn btn-watchlist">
+          <i class="fas fa-heart"></i> Watchlist
+        </a>
+        <a href="" class="btn btn-cart">
+          <i class="fas fa-shopping-cart"></i> Cart
+        </a>
+      </div>
+    </div>
+  {% empty %}
+    <p>No products available.</p>
+  {% endfor %}
+</div>
+{% endblock %}

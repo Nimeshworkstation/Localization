@@ -1,0 +1,60 @@
+<!-- Font Awesome for icons -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+<style>
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background-color: #93b874;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+
+  .navbar-left {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+    margin-right: 5rem;
+  }
+
+  .nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    margin: 0 0.75rem;
+  }
+
+  .nav-link i {
+    margin-right: 0.5rem;
+  }
+
+  .nav-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<nav class="navbar">
+  <div class="navbar-left">
+    <a id="logo" class="nav-link" href="#">Home</a>
+  </div>
+
+  <div class="navbar-right">
+    <a class="nav-link" href="#">About Us</a>
+    <a class="nav-link" href="#"><i class="fas fa-heart"><span>1</span></i> Watchlist</a>
+    <a class="nav-link" href="#"><i class="fas fa-shopping-cart"><span>1</span></i> Cart</a>
+  </div>
+</nav>
